@@ -1,0 +1,11 @@
+name: Trigger
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "trigger run on ${{ github.ref }} / ${{ github.head_ref }}"

@@ -1,0 +1,21 @@
+name: Watcher
+
+on:
+  workflow_run:
+    workflows: [Trigger]
+    types: [completed]
+    branches: ["release/*"]
+
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report triggering run
+        env:
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+        run: |
+          echo "watcher fired for head_branch=$HEAD_BRANCH event=$EVENT head_sha=$HEAD_SHA run_id=$RUN_ID"
